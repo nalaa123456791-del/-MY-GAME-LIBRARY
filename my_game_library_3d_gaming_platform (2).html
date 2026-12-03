@@ -142,7 +142,7 @@
       MY GAME LIBRARY
     </h1>
     <p class="text-slate-400 text-xs tracking-widest uppercase mt-2">
-      Launching 3D Arena in <span id="boot-countdown" class="text-neonBlue font-bold font-mono">5</span>s...
+      Launching Home in <span id="boot-countdown" class="text-neonBlue font-bold font-mono">5</span>s...
     </p>
     <div class="w-64 sm:w-80 h-2 rounded-full bg-white/10 overflow-hidden mt-5 border border-white/10">
       <div class="h-full bg-gradient-to-r from-neonRed via-neonPurple to-neonBlue loader-progress-5s"></div>
@@ -742,7 +742,7 @@
 
   <!-- ==================== FIREBASE & APPLICATION ENGINE ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import {
       getAuth,
       createUserWithEmailAndPassword,
@@ -752,10 +752,8 @@
       signInAnonymously,
       signInWithCustomToken,
       onAuthStateChanged,
-      signOut,
-      updatePassword,
-      deleteUser
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
       getFirestore,
       doc,
@@ -764,9 +762,16 @@
       updateDoc,
       deleteDoc,
       collection,
-      onSnapshot,
-      addDoc,
-    // Environment-aware Firebase configuration pre-wired with your Firebase project
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadString,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+
+    // Environment-aware Firebase configuration pre-wired with Firebase v13.4.0 CDN for 'mytube--master'
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'my-game-library-3d';
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBd0IO_4tkspO36lieAC_a8Phvqb0MEepA",
@@ -973,6 +978,7 @@
 
         setTimeout(() => {
           clearInterval(tick);
+          this.navigate('home');
           loader.style.opacity = '0';
           loader.style.pointerEvents = 'none';
           setTimeout(() => loader.remove(), 500);
